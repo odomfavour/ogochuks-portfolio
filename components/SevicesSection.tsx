@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 // Web Development Icon
 const WebDevIcon = ({ className }: { className?: string }) => (
@@ -114,56 +114,58 @@ const ServicesSection: React.FC = () => {
   const services = [
     {
       icon: <WebDevIcon className="w-full h-full" />,
-      title: 'Web Development',
+      title: "Web Development",
       description:
-        'Looking to expand your online presence and reach more customers? A professional website is the perfect way to showcase your business and attract new clients. You can have a custom website that reflects your brand, communicates your message effectively, and engages your audience.',
-      iconBgColor: 'bg-[#C0D5FF]',
-      iconColor: 'text-blue-400',
+        "Looking to expand your online presence and reach more customers? A professional website is the perfect way to showcase your business and attract new clients. You can have a custom website that reflects your brand, communicates your message effectively, and engages your audience.",
+      iconBgColor: "bg-[#C0D5FF]",
+      iconColor: "text-blue-400",
     },
     {
       icon: <TrainingIcon className="w-full h-full" />,
-      title: 'Training and Mentorship',
+      title: "Training and Mentorship",
       description:
         "If you're passionate about technology and want to break into the industry, I can help you get started. With so many resources available online, it can be overwhelming to know where to begin. That's where I come in. From HTML and CSS to JavaScript and more, I'll guide you step by step and help you achieve your goals.",
-      iconBgColor: 'bg-[#FFC0DF]',
-      iconColor: 'text-pink-400',
+      iconBgColor: "bg-[#FFC0DF]",
+      iconColor: "text-pink-400",
     },
     {
       icon: <ConsultingIcon className="w-full h-full" />,
-      title: 'Web Consulting',
+      title: "Web Consulting",
       description:
         "Are you trying to figure out the best tools to use for your website or web app? Do you want to optimize your application but aren't sure how? Looking to hire - I'm here to help. As an experienced web developer, I can provide guidance and advice on the most effective tools and technologies to meet your specific needs.",
-      iconBgColor: 'bg-[#FFECC0]',
-      iconColor: 'text-yellow-400',
+      iconBgColor: "bg-[#FFECC0]",
+      iconColor: "text-yellow-400",
     },
   ];
 
   return (
-    <section className="py-[50px] ">
-      <div className="mx-auto max-w-[1440px">
-        <div className="w-11/12 mx-auto">
-          {/* Header */}
-          <div className="mb-[30px]">
-            <p className="mb-3 text-base font-medium tracking-wider text-[#C0D5FF]">
-              Services
-            </p>
-            <h2 className="md:text-[48px] text-[32px] font-bold text-white">
-              What I do
-            </h2>
-          </div>
+    <section className="max-w-[1440px] mx-auto">
+      <div className="py-[50px] ">
+        <div className="mx-auto max-w-[1440px">
+          <div className="w-11/12 mx-auto">
+            {/* Header */}
+            <div className="mb-[30px]">
+              <p className="mb-3 text-base font-medium tracking-wider text-[#C0D5FF]">
+                Services
+              </p>
+              <h2 className="md:text-[48px] text-[32px] font-bold text-white">
+                What I do
+              </h2>
+            </div>
 
-          {/* Services Grid */}
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => (
-              <ServiceCard
-                key={index}
-                icon={service.icon}
-                title={service.title}
-                description={service.description}
-                iconBgColor={service.iconBgColor}
-                iconColor={service.iconColor}
-              />
-            ))}
+            {/* Services Grid */}
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, index) => (
+                <ServiceCard
+                  key={index}
+                  icon={service.icon}
+                  title={service.title}
+                  description={service.description}
+                  iconBgColor={service.iconBgColor}
+                  iconColor={service.iconColor}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
