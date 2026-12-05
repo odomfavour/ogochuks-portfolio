@@ -1,13 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { weddingProject } from "@/utils/data";
+import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { TypeAnimation } from "react-type-animation";
 
 export default function HeroSection() {
+  const glowX = useMotionValue(0);
+  const glowY = useMotionValue(0);
+  const glowOpacity = useMotionValue(0);
+  const glow = useMotionTemplate`radial-gradient(220px circle at ${glowX}px ${glowY}px, rgba(174, 200, 255, 0.24), transparent)`;
+
   return (
-    <section className="max-w-[1440px] mx-auto">
+    <section className="group/hero max-w-[1440px] mx-auto">
       <div className="min-h-screen flex flex-col md:flex-row items-center justify-center bg-[#0E121B] text-white">
         <div className="w-11/12 mx-auto">
           <div className="flex md:flex-row flex-col-reverse items-center gap-8 lg:pt-14 pt-[100px]">
@@ -52,7 +58,7 @@ export default function HeroSection() {
                 <div className="flex gap-x-5">
                   <Link
                     href="#portfolio"
-                    className="inline-block bg-[#335CFF] hover:bg-[#335CFF]/90 text-white p-[10px] rounded-[10px] transition text-sm"
+                    className="work-link inline-block bg-[#335CFF] hover:bg-[#335CFF]/90 text-white p-[10px] rounded-[10px] transition text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C0D5FF]"
                   >
                     View My Work
                   </Link>
@@ -71,14 +77,46 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 100 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1 }}
-                className="w-11/12 mx-auto md:h-[640px] h-[300px] relative"
+                className="relative mx-auto h-[300px] w-11/12 overflow-hidden rounded-tl-[150px] shadow-lg md:h-[640px]"
+                onPointerMove={(event) => {
+                  if (event.pointerType !== "mouse") return;
+
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  glowX.set(event.clientX - bounds.left);
+                  glowY.set(event.clientY - bounds.top);
+                  glowOpacity.set(1);
+                }}
+                onPointerLeave={() => glowOpacity.set(0)}
               >
                 <Image
                   src="/ogo.png"
                   alt="Profile Picture"
                   fill
-                  className="object-top object-cover shadow-lg rounded-tl-[150px]"
+                  className="object-top object-cover"
                 />
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+                  style={{ background: glow, opacity: glowOpacity }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[#171722] opacity-0 transition-opacity duration-300 motion-reduce:transition-none group-has-[.work-link:focus-visible]/hero:opacity-100 [@media(hover:hover)]:group-has-[.work-link:hover]/hero:opacity-100"
+                >
+                  <div className="absolute inset-x-0 top-0 bottom-14">
+                    <Image
+                      src={weddingProject.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 37vw, (min-width: 768px) 42vw, 85vw"
+                      loading="eager"
+                      className="object-contain"
+                    />
+                  </div>
+                  <p className="absolute inset-x-0 bottom-0 bg-[#0E121B]/90 px-6 py-4 font-semibold">
+                    {weddingProject.title}
+                  </p>
+                </div>
               </motion.div>
             </div>
           </div>

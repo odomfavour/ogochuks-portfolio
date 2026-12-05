@@ -1,7 +1,9 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FaXTwitter } from 'react-icons/fa6';
 import ContactForm from './contact-form';
+
+const contactEmail = 'ogochukwuodom@gmail.com';
 
 // Email Icon
 const EmailIcon = ({ className }: { className?: string }) => (
@@ -32,6 +34,23 @@ const LinkedInIcon = ({ className }: { className?: string }) => (
 );
 
 const ContactSection: React.FC = () => {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const copyResetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(copyResetTimer.current), []);
+
+  async function copyEmail() {
+    clearTimeout(copyResetTimer.current);
+
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopyStatus('copied');
+      copyResetTimer.current = setTimeout(() => setCopyStatus('idle'), 2000);
+    } catch {
+      setCopyStatus('error');
+    }
+  }
+
   return (
     <section className="bg-gray-950 py-20 px-4 sm:px-6 lg:px-8" id="contact">
       <div className="mx-auto max-w-7xl">
@@ -48,9 +67,8 @@ const ContactSection: React.FC = () => {
                   Get in Touch
                 </h2>
                 <p className="md:text-lg text-base text-[#B0B3B5] leading-[24px] mb-6">
-                  I&apos;m always open to new opportunities and collaborations.
-                  Whether you have a question or just want to say hi, feel free
-                  to reach out!
+                  Have a project in mind? Tell me what you&apos;re building.
+                  I&apos;d love to hear about it.
                 </p>
               </div>
 
@@ -71,12 +89,25 @@ const ContactSection: React.FC = () => {
                     <p className="md:text-lg font-normal text-gray-400">
                       Email Me
                     </p>
-                    <a
-                      href="mailto:ogochukwuodom@gmail.com"
-                      className="text-base text-semibold text-[#C0D5FF] hover:text-blue-400 transition-colors"
-                    >
-                      ogochukwuodom@gmail.com
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <a
+                        href={`mailto:${contactEmail}`}
+                        className="text-base font-semibold text-[#C0D5FF] hover:text-blue-400 transition-colors"
+                      >
+                        {contactEmail}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        className="min-h-7 min-w-18 cursor-pointer rounded-md border border-gray-700 px-1.5 text-xs text-gray-200 hover:border-[#C0D5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C0D5FF]"
+                      >
+                        {copyStatus === 'copied' ? 'Copied' : 'Copy email'}
+                      </button>
+                    </div>
+                    <p role="status" className={copyStatus === 'error' ? 'mt-1 text-sm text-gray-300' : 'sr-only'}>
+                      {copyStatus === 'copied' && 'Email address copied to clipboard.'}
+                      {copyStatus === 'error' && 'Copy failed. You can still use the email link.'}
+                    </p>
                   </div>
                 </div>
 

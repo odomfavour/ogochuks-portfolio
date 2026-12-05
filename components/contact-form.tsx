@@ -148,7 +148,7 @@ const ContactForm: React.FC = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full rounded-lg bg-primary p-[10px] text-sm font-medium text-white transition-all hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+            className="w-full cursor-pointer rounded-lg bg-primary p-[10px] text-sm font-medium text-white transition-all hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:cursor-not-allowed"
             disabled={isSending}
           >
             {isSending ? 'Sending...' : 'Submit'}

@@ -304,7 +304,27 @@ export const featuredProjects2 = [
   },
 ];
 
+export const weddingProject = {
+  title: 'Ogo & Amaka Wedding',
+  description: 'A wedding website with event details, a photo gallery, and an online RSVP form.',
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+  image: '/projects/ogo-amaka-wedding.webp',
+  liveLink: 'https://ogoamaka-wedding.vercel.app/',
+};
+
+export const recentProjects = [
+  weddingProject,
+  {
+    title: 'Nigerian Navy Recruitment',
+    description: 'The Nigerian Navy recruitment portal with career information, application guidance, and status tracking.',
+    tech: ['Next.js'],
+    image: '/projects/nigerian-navy-recruitment.webp',
+    liveLink: 'https://www.joinnigeriannavy.navy.mil.ng/',
+  },
+];
+
 export const projects = [
+  ...recentProjects,
   {
     title: 'MC Holly',
     description: 'A Site for comedy Reservation',
