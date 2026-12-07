@@ -28,7 +28,6 @@ export default function HeroSection() {
                   Hi there! I’m{" "}
                   <span className="text-[#C0D5FF]">Ogochukwu Odom</span>
                 </h1>
-
                 <h3
                   className="text-white font-bold md:text-[48px] mb-3 text-[30px] md:leading-[56px] leading-[40px]"
                   aria-live="polite"
